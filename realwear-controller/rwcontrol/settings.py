@@ -3,19 +3,14 @@ import json
 from .adb import app_data_dir
 
 DEFAULTS = {
+    "language": "en",
     "adb_path": "",
     "last_host": "",
     "last_port": 5555,
-    "sender_name": "PC",
+    "sender_name": "",
     "wake_on_message": True,
-    "quick_messages": [
-        "Please call me back",
-        "Stand by",
-        "Good job, task complete",
-        "Return to base",
-        "Check your work order",
-        "Safety alert: stop work now",
-    ],
+    "stay_connected": True,
+    "quick_messages": None,  # None = built-in list in the current language
 }
 
 
@@ -34,6 +29,6 @@ def load() -> dict:
 
 def save(data: dict) -> None:
     try:
-        _path().write_text(json.dumps(data, indent=2), encoding="utf-8")
+        _path().write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass

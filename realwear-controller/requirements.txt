@@ -1,3 +1,2 @@
-# Runtime: none beyond the Python standard library (tkinter ships with python.org installers).
-# Build only:
-pyinstaller>=6.0
+pywebview>=5.0      # native window with Edge WebView2 (built into Windows 10/11)
+pyinstaller>=6.0    # build only

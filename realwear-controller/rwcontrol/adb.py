@@ -17,6 +17,8 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .i18n import t
+
 PLATFORM_TOOLS_URL = (
     "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
 )
@@ -93,12 +95,12 @@ def download_platform_tools(progress=None) -> str:
         for member in zf.namelist():  # refuse path traversal
             target = (dest / member).resolve()
             if not str(target).startswith(str(dest.resolve())):
-                raise AdbError(f"Unsafe path in archive: {member}")
+                raise AdbError(t("unsafe_zip", name=member))
         zf.extractall(dest)
     zip_path.unlink(missing_ok=True)
     adb = dest / "platform-tools" / ("adb.exe" if os.name == "nt" else "adb")
     if not adb.is_file():
-        raise AdbError("Download finished but adb was not found in the archive.")
+        raise AdbError(t("zip_no_adb"))
     return str(adb)
 
 
@@ -156,14 +158,14 @@ class Adb:
                 creationflags=_NO_WINDOW,
             )
         except FileNotFoundError as e:
-            raise AdbError(f"adb not found at {self.adb_path}") from e
+            raise AdbError(t("adb_not_at", path=self.adb_path)) from e
         except subprocess.TimeoutExpired as e:
-            raise AdbError(f"Timed out: {' '.join(cmd[1:])}") from e
+            raise AdbError(t("timeout", cmd=" ".join(cmd[1:4]))) from e
         out = proc.stdout if binary else proc.stdout.decode("utf-8", "replace")
         err = proc.stderr.decode("utf-8", "replace").strip()
         if check and proc.returncode != 0:
             text = err or (out.strip() if not binary else "")
-            raise AdbError(text or f"adb exited with code {proc.returncode}")
+            raise AdbError(text or t("exit_code", code=proc.returncode))
         return out if binary else (out + ("\n" + err if err else "")).strip()
 
     def shell(self, *args, timeout=30) -> str:
@@ -203,6 +205,19 @@ class Adb:
             raise AdbError(out)
         return out
 
+    def mdns_services(self) -> list[tuple[str, str, str]]:
+        """Headsets advertising Wireless debugging: (name, service, host:port)."""
+        try:
+            out = self.run("mdns", "services", device=False, timeout=10, check=False)
+        except AdbError:
+            return []
+        found = []
+        for line in out.splitlines():
+            m = re.match(r"(\S+)\s+(_adb[\w.-]*)\s+(\d+\.\d+\.\d+\.\d+:\d+)", line.strip())
+            if m:
+                found.append(m.groups())
+        return found
+
     def disconnect(self, target: str | None = None) -> str:
         args = ["disconnect"] + ([target] if target else [])
         return self.run(*args, device=False)
@@ -232,28 +247,28 @@ class Adb:
         return info
 
     def info(self) -> dict:
+        """Raw facts about the headset; the UI formats and translates them."""
         props = {
-            "Manufacturer": "ro.product.manufacturer",
-            "Model": "ro.product.model",
-            "Serial": "ro.serialno",
-            "Android": "ro.build.version.release",
-            "SDK": "ro.build.version.sdk",
-            "Build": "ro.build.display.id",
+            "manufacturer": "ro.product.manufacturer",
+            "model": "ro.product.model",
+            "serial": "ro.serialno",
+            "android": "ro.build.version.release",
+            "build": "ro.build.display.id",
         }
         info = {k: self.getprop(v) for k, v in props.items()}
         bat = self.battery()
-        level = bat.get("level", "?")
-        status = {"2": "charging", "3": "discharging", "4": "not charging", "5": "full"}
-        info["Battery"] = f"{level}% ({status.get(bat.get('status', ''), 'unknown')})"
-        temp = bat.get("temperature")
-        if temp and temp.isdigit():
-            info["Battery temp"] = f"{int(temp) / 10:.1f} °C"
-        info["Wi-Fi IP"] = self.wifi_ip() or "not connected"
+        info["battery_level"] = int(bat["level"]) if bat.get("level", "").isdigit() else None
+        info["battery_status"] = {"2": "charging", "3": "discharging", "4": "not_charging",
+                                  "5": "full"}.get(bat.get("status", ""), "unknown")
+        temp = bat.get("temperature", "")
+        info["battery_temp"] = int(temp) / 10 if temp.isdigit() else None
+        info["wifi_ip"] = self.wifi_ip()
+        info["storage_free"] = info["storage_total"] = ""
         try:
             df = self.shell("df", "-h", "/sdcard").splitlines()
             if len(df) > 1:
                 cols = df[-1].split()
-                info["Storage"] = f"{cols[3]} free of {cols[1]}"
+                info["storage_total"], info["storage_free"] = cols[1], cols[3]
         except AdbError:
             pass
         return info
@@ -292,14 +307,14 @@ class Adb:
         out = self.shell("wm", "size")
         m = re.findall(r"(\d+)x(\d+)", out)
         if not m:
-            raise AdbError(f"Could not read screen size: {out}")
+            raise AdbError(t("bad_size", out=out))
         w, h = m[-1]  # override size wins if present
         return int(w), int(h)
 
     def screenshot(self) -> bytes:
         data = self.run("exec-out", "screencap", "-p", binary=True, timeout=30)
         if not data.startswith(b"\x89PNG"):
-            raise AdbError("Device did not return a PNG screenshot.")
+            raise AdbError(t("no_png"))
         return data
 
     def packages(self, third_party_only=True) -> list[str]:
@@ -312,7 +327,7 @@ class Adb:
             "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1"
         )
         if "No activities found" in out or "aborted" in out.lower():
-            raise AdbError(f"Could not launch {package}: {out}")
+            raise AdbError(t("launch_failed", pkg=package, out=out))
         return out
 
     def force_stop(self, package: str) -> str:

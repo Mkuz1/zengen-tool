@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealWear Controller</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.8" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="6"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="15.5" cy="11" r=".9" fill="currentColor"/><circle cx="18" cy="13.2" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5"/><path d="m21.5 2.5-7 19-4-8-8-4 19-7Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.5l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.5l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.7-1.7"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><circle cx="12" cy="19.5" r="2"/><path d="M12 17.5V3M12 3 9.5 5.5M12 3l2.5 2.5M12 14l-4.5-3V8.5M12 12.5l4.5-2.5V8"/><rect x="6.3" y="6.5" width="2.4" height="2" rx=".4"/><circle cx="16.5" cy="7" r="1.1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.5-2h6.4l1.5 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2.5v9"/><path d="M6.3 6.2a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6.5H9V21H4.5a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-volup" viewBox="0 0 24 24"><path d="M11 5 6 9H2.5v6H6l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-voldown" viewBox="0 0 24 24"><path d="M11 5 6 9H2.5v6H6l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2.5v6H6l5 4Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h10.5A2.5 2.5 0 0 1 21 6.5V17"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15.5-5-5L5.5 20"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5l1-12.5M9 7V4.5A1 1 0 0 1 10 3.5h4a1 1 0 0 1 1 1V7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s8-3.5 8-10V5l-8-2.5L4 5v6.5c0 6.5 8 10 8 10Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19 20v.5a2 2 0 0 1-2 2h-3"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="brand-mark"><svg><use href="#i-headset"/></svg></div>
+      <div>
+        <div class="brand-name">RealWear</div>
+        <div class="brand-sub" data-i18n="brand_sub">Controller</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-nav="connect"><svg><use href="#i-wifi"/></svg><span data-i18n="nav_connect">Connect</span></button>
+      <button class="nav-item" data-nav="message"><svg><use href="#i-msg"/></svg><span data-i18n="nav_message">Message</span></button>
+      <button class="nav-item" data-nav="remote"><svg><use href="#i-remote"/></svg><span data-i18n="nav_remote">Remote control</span></button>
+      <button class="nav-item" data-nav="apps"><svg><use href="#i-apps"/></svg><span data-i18n="nav_apps">Apps &amp; files</span></button>
+      <button class="nav-item" data-nav="shell"><svg><use href="#i-term"/></svg><span data-i18n="nav_shell">ADB shell</span></button>
+      <button class="nav-item" data-nav="settings"><svg><use href="#i-gear"/></svg><span data-i18n="nav_settings">Settings</span></button>
+    </nav>
+    <div class="side-status glass-inset">
+      <div class="side-status-row"><span class="dot" id="side-dot"></span><span id="side-state" data-i18n="state_offline">Offline</span></div>
+      <div class="side-status-sub" id="side-sub">—</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar glass">
+      <button class="device-pill" id="device-pill" aria-haspopup="true">
+        <span class="dot" id="top-dot"></span>
+        <span class="device-name" id="device-name" data-i18n="no_headset">No headset connected</span>
+        <span class="chip" id="device-link" hidden></span>
+        <svg class="chev"><use href="#i-chev"/></svg>
+      </button>
+      <div class="device-menu glass" id="device-menu" hidden></div>
+      <button class="icon-btn" id="btn-refresh" data-i18n-title="refresh"><svg><use href="#i-refresh"/></svg></button>
+      <div class="spacer"></div>
+      <div class="battery-mini" id="battery-mini" hidden><svg><use href="#i-battery"/></svg><span></span></div>
+      <div class="segmented lang-toggle" role="radiogroup" aria-label="Language">
+        <span class="seg-thumb"></span>
+        <button role="radio" data-lang="en" aria-checked="true">EN</button>
+        <button role="radio" data-lang="fr" aria-checked="false">FR</button>
+      </div>
+    </header>
+
+    <div class="pages">
+    <!-- ---------------- CONNECT ---------------- -->
+    <section class="page active" data-page="connect">
+      <div class="page-head">
+        <h1 data-i18n="connect_title">Connect wirelessly</h1>
+        <p data-i18n="connect_sub">Control your Navigator 520 over Wi-Fi. The headset and this PC just need to be on the same network.</p>
+      </div>
+      <div class="grid g-connect">
+        <div class="card glass hero">
+          <div class="card-head"><div class="card-icon accent"><svg><use href="#i-wifi"/></svg></div><div><h2 data-i18n="wifi_title">Wi-Fi connection</h2><p class="muted" data-i18n="wifi_sub">Enter the headset's IP address, or let the app find it.</p></div></div>
+          <div class="row">
+            <label class="field grow"><span data-i18n="ip_label">Headset IP address</span><input id="host" placeholder="192.168.1.57" inputmode="decimal" autocomplete="off"></label>
+            <label class="field w-port"><span data-i18n="port_label">Port</span><input id="port" value="5555" inputmode="numeric"></label>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="btn-connect"><svg><use href="#i-link"/></svg><span data-i18n="connect">Connect</span></button>
+            <button class="btn" id="btn-discover"><svg><use href="#i-search"/></svg><span data-i18n="find_wifi">Find on my Wi-Fi</span></button>
+            <button class="btn ghost" id="btn-disconnect"><span data-i18n="disconnect">Disconnect</span></button>
+          </div>
+          <div class="found" id="found"></div>
+          <label class="switch-row"><span class="switch"><input type="checkbox" id="stay-connected" checked><i></i></span><span><b data-i18n="stay_title">Stay connected</b><br><small class="muted" data-i18n="stay_sub">Reconnect automatically if the Wi-Fi link drops.</small></span></label>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head"><div class="card-icon violet"><svg><use href="#i-headset"/></svg></div><div><h2 data-i18n="info_title">Headset</h2><p class="muted" id="info-sub" data-i18n="info_none">Connect a headset to see its details.</p></div></div>
+          <div class="info-grid" id="info-grid"></div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head"><div class="card-icon teal"><svg><use href="#i-shield"/></svg></div><div><h2 data-i18n="pair_title">First time: pair without a cable</h2><p class="muted" data-i18n="pair_sub">Uses Android's Wireless debugging. Do this once per PC.</p></div></div>
+          <ol class="steps">
+            <li data-i18n-html="pair_s1">On the headset open <b>Settings → System → Developer options</b> and turn on <b>Wireless debugging</b>.</li>
+            <li data-i18n-html="pair_s2">Select <b>Pair device with pairing code</b>. Type the IP, port and 6-digit code it shows:</li>
+          </ol>
+          <div class="row">
+            <label class="field grow"><span data-i18n="ip_label">Headset IP address</span><input id="pair-host" placeholder="192.168.1.57" autocomplete="off"></label>
+            <label class="field w-port"><span data-i18n="pair_port">Pairing port</span><input id="pair-port" placeholder="37099" inputmode="numeric"></label>
+            <label class="field w-code"><span data-i18n="pair_code">Code</span><input id="pair-code" placeholder="482 913" inputmode="numeric"></label>
+          </div>
+          <ol class="steps" start="3"><li data-i18n-html="pair_s3">Press <b>Pair</b>, then <b>Find on my Wi-Fi</b> above to connect.</li></ol>
+          <button class="btn" id="btn-pair"><svg><use href="#i-shield"/></svg><span data-i18n="pair">Pair</span></button>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head"><div class="card-icon amber"><svg><use href="#i-usb"/></svg></div><div><h2 data-i18n="usb_title">Have a USB cable?</h2><p class="muted" data-i18n="usb_sub">Plug the headset in once, then switch it to Wi-Fi and unplug it.</p></div></div>
+          <button class="btn" id="btn-usb-wifi"><svg><use href="#i-wifi"/></svg><span data-i18n="usb_to_wifi">Switch USB headset to Wi-Fi</span></button>
+          <p class="muted small" data-i18n="usb_note">After the headset restarts, repeat this step or use Wireless debugging.</p>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- MESSAGE ---------------- -->
+    <section class="page" data-page="message">
+      <div class="page-head">
+        <h1 data-i18n="msg_title">Message the headset</h1>
+        <p data-i18n="msg_sub">Messages pop up on the wearer's display and wake the screen.</p>
+      </div>
+      <div class="grid g-message">
+        <div class="card glass compose">
+          <label class="field"><span data-i18n="from_label">From</span><input id="sender" data-i18n-ph="from_ph" placeholder="Message from PC"></label>
+          <label class="field grow"><span data-i18n="msg_label">Message</span><textarea id="msg" rows="5" data-i18n-ph="msg_ph" placeholder="Type your message…"></textarea></label>
+          <div class="row between">
+            <label class="switch-row inline"><span class="switch"><input type="checkbox" id="wake" checked><i></i></span><span data-i18n="wake">Wake the screen</span></label>
+            <span class="muted small" id="char-count">0</span>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="btn-send"><svg><use href="#i-send"/></svg><span data-i18n="send">Send</span><kbd>Ctrl ↵</kbd></button>
+            <button class="btn" id="btn-type"><svg><use href="#i-keyboard"/></svg><span data-i18n="type_into">Type into headset</span></button>
+          </div>
+          <div class="quick-head"><h3 data-i18n="quick_title">Quick messages</h3><button class="btn ghost sm" id="btn-edit-quick"><svg><use href="#i-edit"/></svg><span data-i18n="edit">Edit</span></button></div>
+          <div class="quick" id="quick"></div>
+        </div>
+
+        <div class="col">
+          <div class="card glass preview-card">
+            <h3 data-i18n="preview_title">On the headset</h3>
+            <div class="hmd">
+              <div class="hmd-screen">
+                <div class="hmd-status"><span id="pv-clock">09:41</span><span>⦿ ▲ ▮</span></div>
+                <div class="notif">
+                  <div class="notif-app"><span class="notif-ico"></span><span data-i18n="pv_app">Shell</span> · <span data-i18n="pv_now">now</span></div>
+                  <div class="notif-title" id="pv-title">Message from PC</div>
+                  <div class="notif-text" id="pv-text" data-i18n="pv_empty">Your message appears here.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card glass history-card">
+            <h3 data-i18n="history_title">Sent</h3>
+            <div class="history" id="history"><p class="muted small empty" data-i18n="history_empty">No messages sent yet.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- REMOTE ---------------- -->
+    <section class="page" data-page="remote">
+      <div class="page-head">
+        <h1 data-i18n="remote_title">Remote control</h1>
+        <p data-i18n="remote_sub">Press the headset's buttons from here. Click the screen to tap it.</p>
+      </div>
+      <div class="grid g-remote">
+        <div class="card glass pad-card">
+          <div class="dpad">
+            <button class="dk up" data-key="Up" data-i18n-title="k_up"><svg><use href="#i-arrow"/></svg></button>
+            <button class="dk left" data-key="Left" data-i18n-title="k_left"><svg><use href="#i-arrow"/></svg></button>
+            <button class="dk ok" data-key="Select" data-i18n="k_ok">OK</button>
+            <button class="dk right" data-key="Right" data-i18n-title="k_right"><svg><use href="#i-arrow"/></svg></button>
+            <button class="dk down" data-key="Down" data-i18n-title="k_down"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="keys">
+            <button class="key" data-key="Home"><svg><use href="#i-home"/></svg><span data-i18n="k_home">Home</span></button>
+            <button class="key" data-key="Back"><svg><use href="#i-back"/></svg><span data-i18n="k_back">Back</span></button>
+            <button class="key" data-key="Recent apps"><svg><use href="#i-layers"/></svg><span data-i18n="k_recent">Recent</span></button>
+            <button class="key" data-key="Menu"><svg><use href="#i-menu"/></svg><span data-i18n="k_menu">Menu</span></button>
+            <button class="key" data-key="Volume -"><svg><use href="#i-voldown"/></svg><span data-i18n="k_voldown">Vol −</span></button>
+            <button class="key" data-key="Volume +"><svg><use href="#i-volup"/></svg><span data-i18n="k_volup">Vol +</span></button>
+            <button class="key" data-key="Mute"><svg><use href="#i-mute"/></svg><span data-i18n="k_mute">Mute</span></button>
+            <button class="key" data-key="Enter"><svg><use href="#i-enter"/></svg><span data-i18n="k_enter">Enter</span></button>
+            <button class="key" data-key="Wake"><svg><use href="#i-sun"/></svg><span data-i18n="k_wake">Wake</span></button>
+            <button class="key" data-key="Sleep"><svg><use href="#i-moon"/></svg><span data-i18n="k_sleep">Sleep</span></button>
+            <button class="key" data-key="Camera"><svg><use href="#i-camera"/></svg><span data-i18n="k_camera">Camera</span></button>
+            <button class="key danger" id="btn-reboot"><svg><use href="#i-power"/></svg><span data-i18n="k_reboot">Reboot</span></button>
+          </div>
+        </div>
+        <div class="card glass screen-card">
+          <div class="row between">
+            <div class="row">
+              <button class="btn sm" id="btn-capture"><svg><use href="#i-camera"/></svg><span data-i18n="capture">Capture</span></button>
+              <label class="switch-row inline"><span class="switch"><input type="checkbox" id="live"><i></i></span><span data-i18n="live">Live view</span></label>
+            </div>
+            <div class="row">
+              <button class="btn ghost sm" id="btn-save-shot"><svg><use href="#i-download"/></svg><span data-i18n="save_shot">Save</span></button>
+              <button class="btn ghost sm" id="btn-mirror"><svg><use href="#i-monitor"/></svg><span data-i18n="mirror">Full mirroring</span></button>
+            </div>
+          </div>
+          <div class="screen-frame" id="screen-frame">
+            <img id="screen" alt="">
+            <div class="screen-empty" id="screen-empty"><svg><use href="#i-monitor"/></svg><span data-i18n="screen_empty">Press Capture or turn on Live view to see the headset's screen.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- APPS ---------------- -->
+    <section class="page" data-page="apps">
+      <div class="page-head">
+        <h1 data-i18n="apps_title">Apps &amp; files</h1>
+        <p data-i18n="apps_sub">Open apps on the headset, install new ones and move files both ways.</p>
+      </div>
+      <div class="grid g-apps">
+        <div class="card glass apps-card">
+          <div class="row">
+            <label class="search grow"><svg><use href="#i-search"/></svg><input id="app-filter" data-i18n-ph="search_apps" placeholder="Search apps"></label>
+            <label class="switch-row inline"><span class="switch"><input type="checkbox" id="sys-apps"><i></i></span><span data-i18n="sys_apps">System apps</span></label>
+            <button class="icon-btn" id="btn-apps-refresh" data-i18n-title="refresh"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+          <div class="app-list" id="app-list"><p class="muted small empty" data-i18n="apps_empty">Connect a headset to list its apps.</p></div>
+          <button class="btn primary" id="btn-install"><svg><use href="#i-download"/></svg><span data-i18n="install_apk">Install an app (APK)…</span></button>
+        </div>
+        <div class="col">
+          <div class="card glass">
+            <div class="card-head"><div class="card-icon teal"><svg><use href="#i-folder"/></svg></div><div><h2 data-i18n="files_title">Files</h2><p class="muted" data-i18n="files_sub">Send documents, PDFs or videos to the headset, or copy files back.</p></div></div>
+            <label class="field"><span data-i18n="remote_dir">Folder on the headset</span><input id="remote-dir" value="/sdcard/Download"></label>
+            <div class="row wrap">
+              <button class="btn" id="btn-push"><svg><use href="#i-upload"/></svg><span data-i18n="push">Send files</span></button>
+              <button class="btn" id="btn-pull"><svg><use href="#i-download"/></svg><span data-i18n="pull">Get a file</span></button>
+              <button class="btn" id="btn-photos"><svg><use href="#i-image"/></svg><span data-i18n="photos">Get photos &amp; videos</span></button>
+            </div>
+          </div>
+          <div class="card glass">
+            <div class="card-head"><div class="card-icon violet"><svg><use href="#i-globe"/></svg></div><div><h2 data-i18n="url_title">Open a link on the headset</h2><p class="muted" data-i18n="url_sub">Web pages, documents and video streams.</p></div></div>
+            <div class="row"><input class="grow" id="url" value="https://"><button class="btn" id="btn-url"><span data-i18n="open">Open</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- SHELL ---------------- -->
+    <section class="page" data-page="shell">
+      <div class="page-head">
+        <h1 data-i18n="shell_title">ADB shell</h1>
+        <p data-i18n="shell_sub">For advanced users: run any Android shell command on the headset.</p>
+      </div>
+      <div class="card glass term">
+        <pre id="term-out"></pre>
+        <div class="term-in"><span>$</span><input id="term-cmd" spellcheck="false" placeholder="getprop ro.product.model"><button class="btn sm" id="btn-run"><span data-i18n="run">Run</span></button></div>
+      </div>
+    </section>
+
+    <!-- ---------------- SETTINGS ---------------- -->
+    <section class="page" data-page="settings">
+      <div class="page-head">
+        <h1 data-i18n="settings_title">Settings</h1>
+        <p data-i18n="settings_sub">Language, connection tools and installation.</p>
+      </div>
+      <div class="grid g-settings">
+        <div class="card glass">
+          <div class="card-head"><div class="card-icon accent"><svg><use href="#i-globe"/></svg></div><div><h2 data-i18n="lang_title">Language</h2><p class="muted" data-i18n="lang_sub">Applies to the whole app instantly.</p></div></div>
+          <div class="segmented big lang-toggle" role="radiogroup">
+            <span class="seg-thumb"></span>
+            <button role="radio" data-lang="en">English</button>
+            <button role="radio" data-lang="fr">Français</button>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="card-head"><div class="card-icon teal"><svg><use href="#i-shield"/></svg></div><div><h2 data-i18n="install_title">Install for me</h2><p class="muted" data-i18n="install_sub">No administrator rights needed. The app is copied to your user folder and added to the Start menu and desktop.</p></div></div>
+          <button class="btn primary" id="btn-install-me"><svg><use href="#i-download"/></svg><span data-i18n="install_me">Install for this user</span></button>
+          <p class="muted small" id="install-state"></p>
+        </div>
+        <div class="card glass span2">
+          <div class="card-head"><div class="card-icon amber"><svg><use href="#i-term"/></svg></div><div><h2 data-i18n="adb_title">Android Debug Bridge (ADB)</h2><p class="muted" data-i18n="adb_sub">The free Google tool the app uses to talk to the headset. Downloaded into your user folder, no admin needed.</p></div></div>
+          <div class="kv"><span data-i18n="adb_path">Location</span><code id="adb-path">—</code></div>
+          <div class="kv"><span data-i18n="adb_version">Version</span><code id="adb-version">—</code></div>
+          <div class="progress" id="dl-progress" hidden><i></i></div>
+          <div class="row">
+            <button class="btn" id="btn-download-adb"><svg><use href="#i-download"/></svg><span data-i18n="download_adb">Download ADB</span></button>
+            <button class="btn ghost" id="btn-browse-adb"><svg><use href="#i-folder"/></svg><span data-i18n="browse">Browse…</span></button>
+          </div>
+        </div>
+        <div class="card glass span2 about">
+          <span data-i18n="about">RealWear Controller</span> <span id="app-version"></span> · <span data-i18n="about_sub">Works with RealWear Navigator 500/520 and other Android headsets.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal glass">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text" class="muted"></p>
+    <div id="modal-body"></div>
+    <div class="row end">
+      <button class="btn ghost" id="modal-cancel" data-i18n="cancel">Cancel</button>
+      <button class="btn primary" id="modal-ok" data-i18n="ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

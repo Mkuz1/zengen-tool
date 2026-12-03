@@ -1,49 +1,71 @@
 # RealWear Controller
 
-A Windows desktop app to control and message a **RealWear Navigator 520** (or other RealWear / Android headsets) from your PC over USB or Wi-Fi.
+A Windows app to control and message a **RealWear Navigator 520** from your PC **over Wi-Fi**. It has a liquid-glass interface and switches fully between **English and French**.
 
-You don't install anything on the headset. The app uses Android's standard debugging bridge (ADB), and it can download ADB for you.
+- **Wireless:** pair over Wi-Fi with no cable, find the headset on your network automatically, and reconnect by itself if the link drops.
+- **No admin rights:** a single portable `.exe`. Everything it writes goes into your own user folder.
+- **Nothing to install on the headset:** it uses Android's standard debugging bridge (ADB), which the app downloads for you.
 
-## Features
+![Connected over Wi-Fi](docs/screenshots/02-connected.jpg)
 
-| Tab | What you can do |
+| Message the headset | Remote control and live screen |
 |---|---|
-| **Connect** | Find headsets on USB, connect over Wi-Fi by IP, switch a USB headset to Wi-Fi in one click, pair with wireless debugging (Android 11+), and see model, Android version, battery, temperature, IP and free storage |
-| **Message** | Send a message that pops up as a notification on the headset and wakes the screen, use editable one-click quick messages (e.g. "Safety alert: stop work now"), see a history of sent messages, or type text into whatever field is focused on the headset |
-| **Remote control** | D-pad, Home, Back, Recent apps, volume, mute, wake/sleep, camera, power; screenshot and a 2-second live view, where clicking the image taps the headset; full mirroring through [scrcpy](https://github.com/Genymobile/scrcpy) if you have it installed; reboot |
-| **Apps & files** | List, launch, force-stop and uninstall apps, install APKs, send files to the headset, copy files and photos/videos back, open a URL on the headset |
-| **ADB shell** | Run any `adb shell` command and see its output |
+| ![Message](docs/screenshots/03-message.jpg) | ![Remote](docs/screenshots/04-remote-control.jpg) |
+| **Apps & files** | **Français** |
+| ![Apps](docs/screenshots/05-apps-files.jpg) | ![French](docs/screenshots/09-fr-message.jpg) |
 
-## Getting the app
+*Screenshots were taken with a simulated headset.*
 
-**Option A: download the .exe.** Every push to this folder builds `RealWearController.exe` on GitHub Actions. Open the repo's **Actions** tab → *Build RealWear Controller (Windows)* → the latest run → download **RealWearController-windows**.
+## What it does
 
-**Option B: build it yourself.** Install Python 3.10+ from python.org, then in this folder run:
+| Page | Features |
+|---|---|
+| **Connect** | Connect by IP, **Find on my Wi-Fi** (Wireless-debugging discovery plus a scan for port 5555), pairing code for cable-free setup, a one-click USB → Wi-Fi switch, **Stay connected** auto-reconnect, and live battery, model, Android version, IP, storage and serial |
+| **Message** | Send a message that pops up on the wearer's display and wakes the screen; a live preview of how it will look; editable one-click quick messages (safety alerts are shown in red); a history of sent messages; type text into the headset |
+| **Remote control** | D-pad, Home, Back, Recent, volume, mute, wake/sleep, camera, reboot; screen capture and live view where **clicking the image taps the headset**; full mirroring through scrcpy if it is installed |
+| **Apps & files** | Search, open, stop and uninstall apps; install APKs; send files to the headset; copy files and photos/videos back; open links on the headset |
+| **ADB shell** | Run any Android shell command |
+| **Settings** | English / Français, download ADB, **Install for me** (Start menu and desktop shortcuts, no admin) |
+
+The **EN | FR** switch at the top right translates the whole app instantly, including dialogs, error messages and the default quick messages. Your choice is remembered.
+
+## Get the app
+
+Download **RealWearController.exe** from the repo's **Actions** tab → *Build RealWear Controller (Windows)* → latest run → **RealWearController-windows**. Double-click it. There's no installer and no admin prompt.
+
+If you want it in the Start menu, open **Settings → Install for this user**. This copies the app to `%LOCALAPPDATA%\Programs\RealWear Controller` and adds shortcuts, still without admin rights.
+
+Requires Windows 10 or 11. The app uses Microsoft Edge WebView2, which is already part of Windows 11 and up-to-date Windows 10.
+
+## Connect wirelessly
+
+**Option 1: no cable at all (recommended)**
+1. On the headset, unlock Developer options: **Settings → About device → tap Build number 7 times**.
+2. Go to **Settings → System → Developer options** and turn on **Wireless debugging**.
+3. Choose **Pair device with pairing code**. In the app, on the **Connect** page, type the IP, pairing port and code, then press **Pair**.
+4. Press **Find on my Wi-Fi**, then **Connect**. Next time the app reconnects on its own.
+
+**Option 2: one-time USB**
+Plug in the headset, enable **USB debugging**, accept the prompt on the headset, and press **Switch USB headset to Wi-Fi**. Then unplug it.
+
+The headset and PC must be on the same Wi-Fi network. Some company networks isolate devices from each other, and some managed (MDM) headsets block Developer options. In those cases, ask IT.
+
+## How messages work
+
+Messages are posted as Android notifications (`cmd notification post`). On the headset they appear on screen and in the notification list, and the wearer can say *"Show notifications"* to read them again. **Wake the screen** turns the display on first.
+
+## Build it yourself
 
 ```bat
 build.bat
 ```
 
-The result is `dist\RealWearController.exe`, a single file with no installer.
+This needs Python 3.10+ and works without admin rights (`pip install --user`). The output is `dist\RealWearController.exe`. To run from source: `pip install pywebview` then `python main.py`.
 
-**Option C: run from source.** `python main.py`
+Tests: `python -m unittest discover -s tests -t .`
 
-## One-time headset setup
+## Where things are stored (all per-user)
 
-1. On the Navigator 520, say **"My Programs" → "Settings" → "About device"**, then say **"Tap build number"** (or select it) **7 times** to unlock Developer options.
-2. Open **Settings → System → Developer options** and turn on **USB debugging**.
-3. Connect the headset to the PC with the USB-C cable. Accept **"Allow USB debugging"** on the headset (tick *Always allow from this computer*).
-4. In the app, press **Download ADB** if asked, then **Refresh**. The headset appears at the top.
-5. Optional, to go wireless: with the headset on the same Wi-Fi as the PC, press **USB → Wi-Fi** and unplug the cable. Next time, type the IP and press **Connect**.
-
-> Wi-Fi ADB that was set up through USB stops when the headset reboots, so plug it in and press **USB → Wi-Fi** again after a reboot. Alternatively, use **Wireless debugging** in Developer options together with the **Pair** button.
-
-## How messaging works
-
-Messages are posted as Android notifications with `cmd notification post` (Android 10+). The Navigator 520 shows them on the display and in the notification shade, and the wearer can say *"Show notifications"* to read them again. With **Wake the screen** ticked, the app also sends a wake key first so the display turns on.
-
-## Notes
-
-- Your settings (ADB path, last IP, quick messages) are saved in `%LOCALAPPDATA%\RealWearController\settings.json`.
-- Some company-managed headsets (RealWear Cloud / MDM) block Developer options. If so, your IT admin has to allow USB debugging.
-- Run the tests with `python -m unittest discover -s tests -t .`
+- Settings: `%LOCALAPPDATA%\RealWearController\settings.json`
+- ADB (if downloaded): `%LOCALAPPDATA%\RealWearController\platform-tools\`
+- "Install for me": `%LOCALAPPDATA%\Programs\RealWear Controller\`
